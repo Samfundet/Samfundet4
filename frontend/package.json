@@ -96,7 +96,7 @@
     "stylelint": "^15.10.3",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^6.4.3"
+    "vite": "^6.4.6"
   },
   "browserslist": [
     "defaults"
