@@ -17,6 +17,8 @@ services:
       interval: ${COMMON_HEALTHCHECK_INTERVAL}
       timeout: ${COMMON_HEALTHCHECK_TIMEOUT}
       retries: ${COMMON_HEALTHCHECK_RETRIES}
+      start_period: ${COMMON_HEALTHCHECK_START_PERIOD}
+      start_interval: ${COMMON_HEALTHCHECK_START_INTERVAL}
   billig_dev_database:
     image: ${BILLIG_DEV_DB_IMAGE}
     volumes:
@@ -32,6 +34,8 @@ services:
       interval: ${COMMON_HEALTHCHECK_INTERVAL}
       timeout: ${COMMON_HEALTHCHECK_TIMEOUT}
       retries: ${COMMON_HEALTHCHECK_RETRIES}
+      start_period: ${COMMON_HEALTHCHECK_START_PERIOD}
+      start_interval: ${COMMON_HEALTHCHECK_START_INTERVAL}
   mdb_dev:
     image: ${MDB_DEV_DB_IMAGE}
     volumes:
@@ -47,6 +51,8 @@ services:
       interval: ${COMMON_HEALTHCHECK_INTERVAL}
       timeout: ${COMMON_HEALTHCHECK_TIMEOUT}
       retries: ${COMMON_HEALTHCHECK_RETRIES}
+      start_period: ${COMMON_HEALTHCHECK_START_PERIOD}
+      start_interval: ${COMMON_HEALTHCHECK_START_INTERVAL}
   backend:
     build: ./backend # Build in the context of this directory (meaning: use Dockerfile, .dockerignore etc.)
     image: samfundet-backend
@@ -76,6 +82,13 @@ services:
     ports:
       - '8000:8000' # django
       - '5678:5678' # debugpy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      interval: ${COMMON_HEALTHCHECK_INTERVAL}
+      timeout: ${COMMON_HEALTHCHECK_TIMEOUT}
+      retries: ${COMMON_HEALTHCHECK_RETRIES}
+      start_period: ${COMMON_HEALTHCHECK_START_PERIOD}
+      start_interval: ${COMMON_HEALTHCHECK_START_INTERVAL}
 
   ### MailHog (capture outgoing email in dev) ###
   mailhog:
@@ -90,6 +103,9 @@ services:
     build:
       context: ./frontend
     image: samfundet-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
     volumes:
       # Share project code between host machine and container to enable reload on changes.
       # Excellent solution when component needs files/folders from outside context.

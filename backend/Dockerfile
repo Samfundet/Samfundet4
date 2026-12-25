@@ -122,7 +122,7 @@ ENV UV_FROZEN=1
 # Notice: NO gcc, libpq-dev, or python3-dev (build tools not needed at runtime)
 RUN set -eux && \
     apt-get update && \
-    apt-get install -y --no-install-recommends libpq5 && \
+    apt-get install -y --no-install-recommends curl libpq5 && \
     # Clean up apt cache to reduce image size
     rm -rf /var/lib/apt/lists/*
 
